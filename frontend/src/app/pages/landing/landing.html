@@ -1,0 +1,192 @@
+<header class="header">
+    <div class="header__container">
+
+        <a class="header__brand" routerLink="/">
+            <span class="header__logo">O</span>
+            <span>OrderFlow</span>
+        </a>
+
+        <nav class="header__nav" aria-label="Main navigation">
+            <a href="#features">Features</a>
+            <a href="#how-it-works">How it works</a>
+        </nav>
+
+        <a class="header__button" routerLink="/orders">
+            Explore demo
+        </a>
+
+    </div>
+</header>
+
+<main>
+    <section class="hero">
+        <div class="hero__container">
+
+            <!-- Left column -->
+            <div class="hero__content">
+
+                <span class="hero__eyebrow">
+                    ORDER MANAGEMENT, SIMPLIFIED
+                </span>
+
+                <h1>
+                    A smarter way to
+                    <span>manage every order.</span>
+                </h1>
+
+                <p>
+                    Centralize orders, customers, inventory
+                    and analytics in one clear workspace
+                    built for growing businesses.
+                </p>
+
+                <div class="hero__actions">
+
+                    <a routerLink="/orders" class="hero__primary">
+                        Explore demo
+                    </a>
+
+                    <a href="#features" class="hero__secondary">
+                        See features
+                    </a>
+
+                </div>
+            </div>
+
+            <!-- Right column -->
+            <div class="hero__preview">
+                <app-dashboard-preview />
+            </div>
+
+        </div>
+    </section>
+
+    <section id="features" class="features">
+        <div class="features__container">
+
+            <div class="features__heading">
+                <h2>
+                    Everything you need to stay in control
+                </h2>
+
+                <p>
+                    One platform for the operational workflows
+                    that matter.
+                </p>
+            </div>
+
+            <div class="features__grid">
+                @for (feature of features; track feature.id) {
+                <article class="feature-card">
+                    <div class="feature-card__icon" aria-hidden="true">
+                        {{ feature.icon }}
+                    </div>
+
+                    <h3>{{ feature.title }}</h3>
+
+                    <p>{{ feature.description }}</p>
+                </article>
+                }
+            </div>
+
+        </div>
+    </section>
+
+    <section id="how-it-works" class="how-it-works">
+        <div class="how-it-works__container">
+
+            <div class="how-it-works__heading">
+                <span class="how-it-works__eyebrow">
+                    HOW IT WORKS
+                </span>
+
+                <h2>Three steps to better order management</h2>
+
+                <p>
+                    Simplify your workflow and focus on growing your business.
+                </p>
+            </div>
+
+            <div class="how-it-works__grid">
+
+                <article class="step-card">
+                    <span class="step-card__number">01</span>
+                    <h3>Connect channels</h3>
+                    <p>
+                        Bring orders and customer information
+                        into one centralized workspace.
+                    </p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-card__number">02</span>
+                    <h3>Process orders</h3>
+                    <p>
+                        Manage order statuses, monitor fulfillment
+                        and keep your operations organized.
+                    </p>
+                </article>
+
+                <article class="step-card">
+                    <span class="step-card__number">03</span>
+                    <h3>Grow with insights</h3>
+                    <p>
+                        Analyze revenue, customer activity
+                        and performance to make better decisions.
+                    </p>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <section class="cta">
+        <div class="cta__container">
+            <div class="cta__content">
+                <span class="cta__eyebrow">EXPLORE ORDERFLOW</span>
+
+                <h2>Bring clarity to every order.</h2>
+
+                <p>
+                    Discover a simpler way to organize orders,
+                    track inventory and understand your business.
+                </p>
+
+                <a routerLink="/orders" class="cta__button">
+                    Explore live demo
+                    <span aria-hidden="true">→</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    <div class="footer__container">
+        <div class="footer__top">
+            <div class="footer__brand">
+                <a routerLink="/" class="footer__logo">
+                    <span class="footer__logo-icon">O</span>
+                    <span>OrderFlow</span>
+                </a>
+
+                <p>
+                    A modern workspace for
+                    managing business operations.
+                </p>
+            </div>
+
+            <nav class="footer__nav" aria-label="Footer navigation">
+                <a href="#features">Features</a>
+                <a href="#how-it-works">How it works</a>
+                <a routerLink="/orders">Live demo</a>
+            </nav>
+        </div>
+
+        <div class="footer__bottom">
+            <span>© 2026 OrderFlow</span>
+            <span>Portfolio demonstration project</span>
+        </div>
+    </div>
+</footer>

@@ -1,1 +1,57 @@
 /* You can add global styles to this file, and also import other style files */
+
+:root {
+  // Brand
+  --color-primary: #386cf4;
+  --color-primary-hover: #2555d8;
+  --color-navy: #111c35;
+
+  // Text
+  --color-text: #17243d;
+  --color-text-muted: #7c899c;
+  --color-text-inverse: #ffffff;
+
+  // Backgrounds
+  --color-background: #ffffff;
+  --color-surface: #f5f7fb;
+  --color-surface-alt: #f5f8ff;
+  --color-primary-soft: #e6edff;
+
+  // Borders
+  --color-border: #e5eaf2;
+  --color-border-accent: #dce5ff;
+
+  // Semantic colors
+  --color-success: #18a779;
+  --color-warning: #c88720;
+  --color-danger: #d96262;
+
+  // Layout
+  --container-width: 1280px;
+
+  // Border radius
+  --radius-sm: 8px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --radius-xl: 24px;
+
+  // Typography
+  --font-primary: 'Inter', sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-primary);
+  color: var(--color-text);
+  background: var(--color-background);
+}
