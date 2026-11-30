@@ -1,0 +1,99 @@
+
+<section class="customers">
+  <header class="customers__header">
+    <div>
+      <h1>Customers</h1>
+      <p>Manage and monitor your customers.</p>
+    </div>
+  </header>
+
+  <div class="customers__stats">
+    <article class="customer-stat">
+      <span>Total Customers</span>
+      <strong>{{ totalCustomers() }}</strong>
+    </article>
+
+    <article class="customer-stat">
+      <span>Active Customers</span>
+      <strong>{{ activeCustomers() }}</strong>
+    </article>
+
+    <article class="customer-stat">
+      <span>Inactive Customers</span>
+      <strong>{{ inactiveCustomers() }}</strong>
+    </article>
+  </div>
+
+  <section class="customers__card">
+    <div class="customers__toolbar">
+      <div>
+        <h2>All Customers</h2>
+        <p>{{ filteredCustomers().length }} customers found</p>
+      </div>
+
+      <input
+        type="search"
+        aria-label="Search customers"
+        placeholder="Search customers..."
+        [value]="search()"
+        (input)="updateSearch($any($event.target).value)"
+      />
+    </div>
+
+    <div class="customers__table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Customer</th>
+            <th scope="col">Orders</th>
+            <th scope="col">Total Spent</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (customer of filteredCustomers(); track customer.id) {
+            <tr>
+              <td>
+                <div class="customer-info">
+                  <span class="customer-info__avatar">
+                    {{ customer.name.charAt(0) }}
+                  </span>
+
+                  <div>
+                    <strong>{{ customer.name }}</strong>
+                    <span>{{ customer.email }}</span>
+                  </div>
+                </div>
+              </td>
+
+              <td>{{ customer.orders }}</td>
+
+              <td>
+                {{ customer.totalSpent.toLocaleString('en-US', {
+                  style: 'currency',
+                  currency: 'USD'
+                }) }}
+              </td>
+
+              <td>
+                <span
+                  class="customer-status"
+                  [class.customer-status--active]="customer.status === 'Active'"
+                >
+                  {{ customer.status }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="4" class="customers__empty">
+                No customers found.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

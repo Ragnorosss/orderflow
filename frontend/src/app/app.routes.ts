@@ -1,7 +1,14 @@
-import { Routes } from '@angular/router';
-import { OrdersPage } from './features/orders/pages/orders-page/orders-page';
-import { Landing } from './pages/landing/landing';
 
+import { Routes } from '@angular/router';
+
+import { Landing } from './pages/landing/landing';
+import { Dashboard } from './pages/dashboard/dashboard';
+import { AppLayout } from './shared/layout/app-layout/app-layout';
+import { Customers } from './pages/customers/customers';
+import { Products } from './pages/products/products';
+import { Analytics } from './pages/analytics/analytics';
+import { Settings } from './pages/settings/settings';
+import { OrdersPage } from './pages/orders/orders-page';
 
 export const routes: Routes = [
   {
@@ -10,11 +17,15 @@ export const routes: Routes = [
     pathMatch: 'full',
   },
   {
-    path: 'orders',
-    component: OrdersPage,
-  },
-  {
-    path: '**',
-    redirectTo: '',
+    path: '',
+    component: AppLayout,
+    children: [
+      { path: 'dashboard', component: Dashboard },
+      { path: 'orders', component: OrdersPage },
+      { path: 'customers', component: Customers },
+      { path: 'products', component: Products },
+      { path: 'analytics', component: Analytics },
+      { path: 'settings', component: Settings },
+    ],
   },
 ];

@@ -1,0 +1,108 @@
+
+<section class="products">
+  <header class="products__header">
+    <div>
+      <h1>Products</h1>
+      <p>Manage your product inventory.</p>
+    </div>
+  </header>
+
+  <div class="products__stats">
+    <article class="product-stat">
+      <span>Total Products</span>
+      <strong>{{ totalProducts() }}</strong>
+    </article>
+
+    <article class="product-stat">
+      <span>In Stock</span>
+      <strong>{{ inStockProducts() }}</strong>
+    </article>
+
+    <article class="product-stat">
+      <span>Low Stock</span>
+      <strong>{{ lowStockProducts() }}</strong>
+    </article>
+
+    <article class="product-stat">
+      <span>Out of Stock</span>
+      <strong>{{ outOfStockProducts() }}</strong>
+    </article>
+  </div>
+
+  <section class="products__card">
+    <div class="products__toolbar">
+      <div>
+        <h2>All Products</h2>
+        <p>{{ filteredProducts().length }} products found</p>
+      </div>
+
+      <div class="products__filters">
+        <input
+          type="search"
+          aria-label="Search products"
+          placeholder="Search name, SKU or category..."
+          [value]="search()"
+          (input)="updateSearch($any($event.target).value)"
+        />
+
+        <select
+          aria-label="Filter products by stock"
+          [value]="stockFilter()"
+          (change)="updateStockFilter($any($event.target).value)"
+        >
+          <option value="all">All stock</option>
+          <option value="in-stock">In stock</option>
+          <option value="low-stock">Low stock</option>
+          <option value="out-of-stock">Out of stock</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="products__table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Product</th>
+            <th scope="col">SKU</th>
+            <th scope="col">Category</th>
+            <th scope="col">Price</th>
+            <th scope="col">Stock</th>
+            <th scope="col">Status</th>
+          </tr>
+        </thead>
+
+        <tbody>
+          @for (product of filteredProducts(); track product.id) {
+            <tr>
+              <td class="products__name">{{ product.name }}</td>
+              <td>{{ product.sku }}</td>
+              <td>{{ product.category }}</td>
+              <td>
+                {{ product.price.toLocaleString('en-US', {
+                  style: 'currency',
+                  currency: 'USD'
+                }) }}
+              </td>
+              <td>{{ product.stock }}</td>
+              <td>
+                <span
+                  class="stock-status"
+                  [class.stock-status--low]="product.stock > 0 && product.stock <= 5"
+                  [class.stock-status--out]="product.stock === 0"
+                >
+                  {{ stockLabel(product.stock) }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr>
+              <td colspan="6" class="products__empty">
+                No products found.
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</section>

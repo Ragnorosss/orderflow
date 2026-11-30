@@ -1,0 +1,137 @@
+<section class="orders-page">
+  <header class="orders-page__header">
+    <div>
+      <h1>Orders</h1>
+      <p>Manage and track customer orders.</p>
+    </div>
+  </header>
+
+  <div class="orders-page__stats">
+    <article class="order-stat">
+      <span>Total Orders</span>
+      <strong>{{ totalOrdersCount() }}</strong>
+    </article>
+    <article class="order-stat">
+      <span>New Orders</span>
+      <strong>{{ newOrdersCount() }}</strong>
+    </article>
+    <article class="order-stat">
+      <span>Processing</span>
+      <strong>{{ processingOrdersCount() }}</strong>
+    </article>
+    <article class="order-stat">
+      <span>Completed</span>
+      <strong>{{ completedOrdersCount() }}</strong>
+    </article>
+  </div>
+
+  <section class="orders-panel">
+    <div class="orders-panel__header">
+      <div>
+        <h2>All Orders</h2>
+        <p>{{ filteredOrders().length }} orders found</p>
+      </div>
+      <input type="search" aria-label="Search orders" placeholder="Search orders or customers..." [value]="search()"
+        (input)="updateSearch($any($event.target).value)" />
+    </div>
+
+    <div class="orders-panel__filters" role="group" aria-label="Filter orders by status">
+      @for (filter of filters; track filter.value) {
+      <button type="button" [class.active]="selectedFilter() === filter.value"
+        [attr.aria-pressed]="selectedFilter() === filter.value" (click)="setFilter(filter.value)">
+        {{ filter.label }}
+      </button>
+      }
+    </div>
+
+    <div class="orders-panel__table-wrapper">
+      <table class="orders-table">
+        <thead>
+          <tr>
+            <th scope="col">Order</th>
+            <th scope="col">Customer</th>
+            <th scope="col">Date</th>
+            <th scope="col">Amount</th>
+            <th scope="col">Status</th>
+            <th scope="col">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @for (order of filteredOrders(); track order.id) {
+          <tr>
+            <td class="orders-table__id">{{ order.title }}</td>
+            <td>{{ order.customer }}</td>
+            <td>{{ order.createdAt }}</td>
+            <td class="orders-table__amount">{{ formatCurrency(order.total) }}</td>
+            <td>
+              <span class="order-status" [class.order-status--new]="order.status === 'NEW'"
+                [class.order-status--processing]="order.status === 'PROCESSING'"
+                [class.order-status--completed]="order.status === 'COMPLETED'">{{ order.status }}</span>
+            </td>
+            <td>
+              <button type="button" class="orders-table__action" (click)="openDetails(order.id)">View details</button>
+            </td>
+          </tr>
+          } @empty {
+          <tr>
+            <td colspan="6" class="orders-table__empty">No orders found.</td>
+          </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  @if (selectedOrder(); as order) {
+  <section class="order-details" aria-label="Order details">
+    <div class="order-details__header">
+      <div>
+        <span>ORDER DETAILS</span>
+        <h2>{{ order.title }}</h2>
+      </div>
+      <button type="button" class="order-details__close" aria-label="Close order details"
+        (click)="closeDetails()">✕</button>
+    </div>
+
+    <dl class="order-details__information">
+      <div>
+        <dt>Order ID</dt>
+        <dd>#{{ order.id }}</dd>
+      </div>
+      <div>
+        <dt>Customer</dt>
+        <dd>{{ order.customer }}</dd>
+      </div>
+      <div>
+        <dt>Order date</dt>
+        <dd>{{ order.createdAt }}</dd>
+      </div>
+      <div>
+        <dt>Order total</dt>
+        <dd>{{ formatCurrency(order.total) }}</dd>
+      </div>
+      <div>
+        <dt>Current status</dt>
+        <dd>
+          <span class="order-status" [class.order-status--new]="order.status === 'NEW'"
+            [class.order-status--processing]="order.status === 'PROCESSING'"
+            [class.order-status--completed]="order.status === 'COMPLETED'">{{ order.status }}</span>
+        </dd>
+      </div>
+    </dl>
+
+    <div class="order-details__footer">
+      <div class="order-details__status-control">
+        <label [for]="'order-status-' + order.id">Change status</label>
+        <select [id]="'order-status-' + order.id" [value]="order.status"
+          (change)="updateOrderStatus(order.id, $any($event.target).value)">
+          <option value="NEW">New</option>
+          <option value="PROCESSING">Processing</option>
+          <option value="COMPLETED">Completed</option>
+        </select>
+      </div>
+      <button type="button" class="order-details__done" (click)="closeDetails()">Done</button>
+    </div>
+  </section>
+  }
+</section>

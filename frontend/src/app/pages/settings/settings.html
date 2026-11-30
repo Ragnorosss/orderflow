@@ -1,0 +1,167 @@
+
+<section class="settings">
+  <header class="settings__header">
+    <h1>Settings</h1>
+    <p>Manage your workspace preferences.</p>
+  </header>
+
+  <form class="settings__form" (submit)="$event.preventDefault(); saveChanges()">
+    <section class="settings-card">
+      <div class="settings-card__heading">
+        <h2>Company Profile</h2>
+        <p>Basic information about your business.</p>
+      </div>
+
+      <div class="settings-card__fields">
+        <label class="field">
+          <span>Company name</span>
+          <input
+            type="text"
+            name="companyName"
+            required
+            [value]="form().companyName"
+            (input)="updateField('companyName', $any($event.target).value)"
+          />
+        </label>
+
+        <label class="field">
+          <span>Contact email</span>
+          <input
+            type="email"
+            name="contactEmail"
+            required
+            [value]="form().contactEmail"
+            (input)="updateField('contactEmail', $any($event.target).value)"
+          />
+        </label>
+
+        <label class="field">
+          <span>Default currency</span>
+          <select
+            name="currency"
+            [value]="form().currency"
+            (change)="updateField('currency', $any($event.target).value)"
+          >
+            <option value="USD">USD — US Dollar</option>
+            <option value="EUR">EUR — Euro</option>
+            <option value="PLN">PLN — Polish Zloty</option>
+          </select>
+        </label>
+      </div>
+    </section>
+
+    <section class="settings-card">
+      <div class="settings-card__heading">
+        <h2>Order Management</h2>
+        <p>Configure how your store handles orders and inventory.</p>
+      </div>
+
+      <div class="settings-card__fields">
+        <label class="field">
+          <span>Low stock threshold</span>
+          <input
+            type="number"
+            name="lowStockThreshold"
+            min="0"
+            step="1"
+            [value]="form().lowStockThreshold"
+            (input)="updateField('lowStockThreshold', $any($event.target).valueAsNumber)"
+          />
+          <small>Products at or below this quantity are considered low stock.</small>
+        </label>
+      </div>
+
+      <label class="setting-toggle">
+        <span class="setting-toggle__text">
+          <strong>Auto-confirm orders</strong>
+          <small>Automatically confirm new incoming orders.</small>
+        </span>
+
+        <input
+          type="checkbox"
+          name="autoConfirmOrders"
+          [checked]="form().autoConfirmOrders"
+          (change)="updateField('autoConfirmOrders', $any($event.target).checked)"
+        />
+      </label>
+    </section>
+
+    <section class="settings-card">
+      <div class="settings-card__heading">
+        <h2>Notifications</h2>
+        <p>Choose which updates you want to receive.</p>
+      </div>
+
+      <label class="setting-toggle">
+        <span class="setting-toggle__text">
+          <strong>Email notifications</strong>
+          <small>Enable email notifications for your workspace.</small>
+        </span>
+
+        <input
+          type="checkbox"
+          name="emailNotifications"
+          [checked]="form().emailNotifications"
+          (change)="updateField('emailNotifications', $any($event.target).checked)"
+        />
+      </label>
+
+      <label class="setting-toggle">
+        <span class="setting-toggle__text">
+          <strong>Low stock alerts</strong>
+          <small>Get notified when inventory is running low.</small>
+        </span>
+
+        <input
+          type="checkbox"
+          name="lowStockAlerts"
+          [checked]="form().lowStockAlerts"
+          (change)="updateField('lowStockAlerts', $any($event.target).checked)"
+        />
+      </label>
+
+      <label class="setting-toggle">
+        <span class="setting-toggle__text">
+          <strong>Order updates</strong>
+          <small>Receive notifications about new and updated orders.</small>
+        </span>
+
+        <input
+          type="checkbox"
+          name="orderNotifications"
+          [checked]="form().orderNotifications"
+          (change)="updateField('orderNotifications', $any($event.target).checked)"
+        />
+      </label>
+    </section>
+
+    <div class="settings__footer">
+      <div class="settings__feedback" role="status" aria-live="polite">
+        @if (message()) {
+          <span>{{ message() }}</span>
+        } @else if (hasChanges()) {
+          <span>You have unsaved changes.</span>
+        }
+      </div>
+
+      <div class="settings__actions">
+        <button
+          type="button"
+          class="settings__reset"
+          [disabled]="!hasChanges()"
+          (click)="resetChanges()"
+        >
+          Reset Changes
+        </button>
+
+        <button
+          type="submit"
+          class="settings__save"
+          [disabled]="!hasChanges()"
+        >
+          Save Changes
+        </button>
+      </div>
+    </div>
+  </form>
+</section>

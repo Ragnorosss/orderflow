@@ -1,0 +1,115 @@
+<section class="dashboard">
+  <div class="dashboard__heading">
+    <div>
+      <h1>Dashboard Overview</h1>
+      <p>Monitor your business performance.</p>
+    </div>
+
+    <span class="dashboard__period">
+      Last 30 days
+    </span>
+  </div>
+
+  <section class="dashboard__stats" aria-label="Business statistics">
+    @for (stat of stats; track stat.id) {
+    <article class="stat-card">
+      <span class="stat-card__label">
+        {{ stat.label }}
+      </span>
+
+      <strong class="stat-card__value">
+        {{ stat.value }}
+      </strong>
+
+      <div class="stat-card__footer">
+        <span class="stat-card__change" [class.stat-card__change--negative]="!stat.positive">
+          {{ stat.change }}
+        </span>
+
+        <span class="stat-card__period">
+          vs. previous period
+        </span>
+      </div>
+    </article>
+    }
+  </section>
+
+  <div class="dashboard__analytics">
+    <section class="analytics-card">
+      <div class="analytics-card__header">
+        <div>
+          <h2>Revenue Overview</h2>
+          <p>Monthly revenue performance</p>
+        </div>
+
+        <span class="analytics-card__period">2026</span>
+      </div>
+
+      <div class="revenue-chart">
+        @for (item of revenue; track item.month) {
+        <div class="revenue-chart__item">
+          <div class="revenue-chart__track">
+            <div class="revenue-chart__bar" [style.height.%]="item.value"
+              [attr.aria-label]="item.month + ': ' + item.value + '%'" role="img"></div>
+          </div>
+
+          <span>{{ item.month }}</span>
+        </div>
+        }
+      </div>
+    </section>
+
+    <section class="analytics-card">
+      <div class="analytics-card__header">
+        <div>
+          <h2>Recent Orders</h2>
+          <p>Latest customer transactions</p>
+        </div>
+
+        <a routerLink="/orders" class="analytics-card__link">
+          View all
+        </a>
+      </div>
+
+      <div class="orders-table-wrapper">
+        <table class="orders-table">
+          <thead>
+            <tr>
+              <th scope="col">Order</th>
+              <th scope="col">Customer</th>
+              <th scope="col">Date</th>
+              <th scope="col">Amount</th>
+              <th scope="col">Status</th>
+            </tr>
+          </thead>
+
+          <tbody>
+            @for (order of recentOrders; track order.id) {
+            <tr>
+              <td class="orders-table__id">
+                {{ order.id }}
+              </td>
+
+              <td>{{ order.customer }}</td>
+              <td>{{ order.date }}</td>
+
+              <td class="orders-table__amount">
+                {{ order.amount }}
+              </td>
+
+              <td>
+                <span class="order-status" [class.order-status--completed]="order.status === 'Completed'"
+                  [class.order-status--processing]="order.status === 'Processing'"
+                  [class.order-status--pending]="order.status === 'Pending'">
+                  {{ order.status }}
+                </span>
+              </td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+</section>
