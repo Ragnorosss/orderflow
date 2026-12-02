@@ -1,0 +1,28 @@
+
+<section class="file-upload">
+  <div class="file-upload__icon" aria-hidden="true">
+    ↑
+  </div>
+
+  <h2>Import your sales data</h2>
+
+  <p>
+    Upload a CSV file to preview orders,
+    products and sales information.
+  </p>
+
+  <label class="file-upload__button">
+    Choose CSV file
+
+    <input
+      type="file"
+      accept=".csv,text/csv"
+      (change)="onFileSelected($event)"
+    />
+  </label>
+
+  <span class="file-upload__hint">
+    CSV format · Maximum 5 MB
+  </span>
+</section>
+    

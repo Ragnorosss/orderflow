@@ -1,0 +1,88 @@
+<div class="data-import">
+  <header class="data-import__heading">
+    <h1>Data Import</h1>
+    <p>
+      Upload, map and validate your e-commerce data.
+    </p>
+  </header>
+
+  <app-file-upload (fileSelected)="onFileSelected($event)" />
+
+  @if (loading()) {
+  <p role="status">Reading file...</p>
+  }
+
+  @if (error(); as message) {
+  <p class="data-import__error" role="alert">
+    {{ message }}
+  </p>
+  }
+
+  @if (preview(); as data) {
+  <app-import-preview [data]="data" />
+
+  <app-column-mapping [headers]="data.headers" (mappingChanged)="onMappingChanged()"
+    (mappingConfirmed)="onMappingConfirmed($event)" />
+  }
+
+  @if (validation(); as result) {
+  <section class="data-import__validation">
+    <h2>Validation Results</h2>
+
+    <div class="data-import__stats">
+      <div>
+        <span>Total rows</span>
+        <strong>{{ result.totalRows }}</strong>
+      </div>
+
+      <div>
+        <span>Valid rows</span>
+        <strong>{{ result.validRows }}</strong>
+      </div>
+
+      <div>
+        <span>Invalid rows</span>
+        <strong>{{ result.invalidRows }}</strong>
+      </div>
+    </div>
+
+    @if (result.invalidRows === 0) {
+    <p class="data-import__success" role="status">
+      All rows passed validation.
+    </p>
+    } @else {
+    <div class="data-import__issues">
+      <h3>Detected issues</h3>
+
+      <div class="data-import__issues-table">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Row</th>
+              <th scope="col">Field</th>
+              <th scope="col">Issue</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (issue of result.errors.slice(0, 50); track $index) {
+            <tr>
+              <td>{{ issue.row }}</td>
+              <td>{{ issue.field }}</td>
+              <td>{{ issue.message }}</td>
+            </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (result.errors.length > 50) {
+      <p>
+        Showing the first 50 of
+        {{ result.errors.length }} issues.
+      </p>
+      }
+    </div>
+    }
+  </section>
+  }
+</div>

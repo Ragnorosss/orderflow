@@ -1,0 +1,40 @@
+
+<section class="import-preview">
+  <div class="import-preview__header">
+    <div>
+      <h2>File preview</h2>
+      <p>{{ data().fileName }}</p>
+    </div>
+
+    <span>
+      {{ data().totalRows }} rows detected
+    </span>
+  </div>
+
+  <div class="import-preview__table">
+    <table>
+      <thead>
+        <tr>
+          @for (column of data().headers; track $index) {
+            <th scope="col">{{ column }}</th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @for (row of data().rows; track $index) {
+          <tr>
+            @for (cell of row; track $index) {
+              <td>{{ cell }}</td>
+            }
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <p class="import-preview__footer">
+    Showing the first {{ data().rows.length }}
+    of {{ data().totalRows }} rows.
+  </p>
+</section>

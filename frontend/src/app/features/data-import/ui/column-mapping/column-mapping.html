@@ -1,0 +1,49 @@
+<section class="column-mapping">
+    <header class="column-mapping__header">
+        <h2>Column Mapping</h2>
+
+        <p>
+            Match your CSV columns with OrderFlow fields.
+        </p>
+    </header>
+
+    <div class="column-mapping__fields">
+        @for (field of fields; track field.key) {
+        <div class="column-mapping__field">
+            <label [for]="field.key">
+                {{ field.label }}
+
+                @if (field.required) {
+                <span aria-label="required">*</span>
+                }
+            </label>
+
+            <select [id]="field.key" [value]="mapping()[field.key] ?? ''" (change)="updateField(field.key, $event)">
+                <option value="">
+                    Select CSV column
+                </option>
+
+                @for (header of headers(); track header) {
+                <option [value]="header">
+                    {{ header }}
+                </option>
+                }
+            </select>
+        </div>
+        }
+    </div>
+
+    @if (errors().length > 0) {
+    <div class="column-mapping__errors" role="status">
+        @for (error of errors(); track error) {
+        <p>{{ error }}</p>
+        }
+    </div>
+    }
+
+    <div class="column-mapping__actions">
+        <button type="button" [disabled]="!isValid()" (click)="confirm()">
+            Confirm mapping
+        </button>
+    </div>
+</section>
