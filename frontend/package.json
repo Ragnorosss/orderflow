@@ -7,7 +7,8 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "test:e2e:firefox": "MOZ_APP_DATA=/tmp/orderflow-firefox-data playwright test --project=firefox"
+    "test:e2e:firefox": "MOZ_APP_DATA=/tmp/orderflow-firefox-data playwright test --project=firefox",
+    "lint": "ng lint"
   },
   "private": true,
   "packageManager": "npm@11.19.0",
@@ -24,7 +25,11 @@
     "tslib": "^2.3.0"
   },
   "lint-staged": {
-    "*.{ts,html,scss,css,json,md}": [
+    "*.{ts,html}": [
+      "eslint --fix",
+      "prettier --write"
+    ],
+    "*.{scss,css,json,md}": [
       "prettier --write"
     ]
   },
@@ -32,13 +37,17 @@
     "@angular/build": "^22.3.0",
     "@angular/cli": "^22.3.0",
     "@angular/compiler-cli": "^22.3.0",
+    "@eslint/js": "^10.0.1",
     "@playwright/test": "^1.65.1",
     "@types/node": "^26.6.11",
     "@types/papaparse": "^5.5.2",
+    "angular-eslint": "22.8.0",
+    "eslint": "^10.14.0",
     "jsdom": "^31.0.0",
     "lint-staged": "^17.6.3",
     "prettier": "^3.10.1",
     "typescript": "~6.0.2",
+    "typescript-eslint": "8.72.2",
     "vitest": "^5.0.0"
   }
 }
