@@ -1,12 +1,22 @@
-
 <div class="app-layout">
-  <app-sidebar />
+  @if (mobileMenuOpen()) {
+    <button
+      type="button"
+      class="app-layout__backdrop"
+      aria-label="Close navigation"
+      (click)="closeMobileMenu()"
+    ></button>
+  }
+
+  <app-sidebar [mobileOpen]="mobileMenuOpen()" (navigate)="closeMobileMenu()" />
 
   <div class="app-layout__workspace">
-    <app-dashboard-header />
+    <app-dashboard-header (menuToggle)="toggleMobileMenu()" />
 
-    <main class="app-layout__content">
-      <router-outlet />
+    <main #pageContent class="app-layout__content" id="workspace-content">
+      <router-outlet (activate)="animatePage()" />
     </main>
+
+    <app-dashboard-footer />
   </div>
 </div>

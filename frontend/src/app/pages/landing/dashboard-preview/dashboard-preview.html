@@ -1,44 +1,669 @@
+<div class="dashboard-preview" aria-label="Interactive OrderFlow demo preview">
+  <aside class="dashboard-preview__sidebar">
+    <div class="sidebar-brand">
+      <span class="sidebar-brand__mark">
+        <svg lucidePackage aria-hidden="true"></svg>
+      </span>
 
-<div class="dashboard-preview">
-  <div class="dashboard-preview__sidebar">
-    <strong>OrderFlow</strong>
-
-    <span class="active">Overview</span>
-    <span>Orders</span>
-    <span>Customers</span>
-    <span>Analytics</span>
-  </div>
-
-  <div class="dashboard-preview__main">
-    <h3>Overview</h3>
-
-    <div class="dashboard-preview__stats">
-      <div>
-        <small>Revenue</small>
-        <strong>$128.4K</strong>
-      </div>
-
-      <div>
-        <small>Orders</small>
-        <strong>2,486</strong>
-      </div>
-
-      <div>
-        <small>Customers</small>
-        <strong>1,284</strong>
-      </div>
+      <strong>OrderFlow</strong>
     </div>
 
-    <div class="dashboard-preview__chart">
-      <h4>Revenue analytics</h4>
+    <div class="sidebar-section-label">WORKSPACE</div>
 
-      <div class="dashboard-preview__bars">
-        @for (height of bars; track $index) {
-          <div class="dashboard-preview__bar"
-               [style.height.%]="height">
+    <nav class="sidebar-nav" aria-label="Dashboard preview navigation">
+      <button
+        type="button"
+        class="sidebar-nav__item"
+        [class.sidebar-nav__item--active]="activePage() === 'overview'"
+        [attr.aria-current]="activePage() === 'overview' ? 'page' : null"
+        (click)="setPage('overview')"
+        aria-label="Overview"
+      >
+        <svg lucideLayoutDashboard aria-hidden="true"></svg>
+        <span>Overview</span>
+      </button>
+
+      <button
+        type="button"
+        class="sidebar-nav__item"
+        [class.sidebar-nav__item--active]="activePage() === 'orders'"
+        [attr.aria-current]="activePage() === 'orders' ? 'page' : null"
+        (click)="setPage('orders')"
+        aria-label="Orders"
+      >
+        <svg lucideShoppingBag aria-hidden="true"></svg>
+        <span>Orders</span>
+      </button>
+
+      <button
+        type="button"
+        class="sidebar-nav__item"
+        [class.sidebar-nav__item--active]="activePage() === 'products'"
+        [attr.aria-current]="activePage() === 'products' ? 'page' : null"
+        (click)="setPage('products')"
+        aria-label="Products"
+      >
+        <svg lucidePackage aria-hidden="true"></svg>
+        <span>Products</span>
+      </button>
+
+      <button
+        type="button"
+        class="sidebar-nav__item"
+        [class.sidebar-nav__item--active]="activePage() === 'customers'"
+        [attr.aria-current]="activePage() === 'customers' ? 'page' : null"
+        (click)="setPage('customers')"
+        aria-label="Customers"
+      >
+        <svg lucideUsers aria-hidden="true"></svg>
+        <span>Customers</span>
+      </button>
+
+      <button
+        type="button"
+        class="sidebar-nav__item"
+        [class.sidebar-nav__item--active]="activePage() === 'analytics'"
+        [attr.aria-current]="activePage() === 'analytics' ? 'page' : null"
+        (click)="setPage('analytics')"
+        aria-label="Analytics"
+      >
+        <svg lucideChartNoAxesCombined aria-hidden="true"></svg>
+        <span>Analytics</span>
+      </button>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="sidebar-bottom__avatar">OF</div>
+
+      <div class="sidebar-bottom__text">
+        <strong>Demo workspace</strong>
+        <span>Preview mode</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="dashboard-preview__main">
+    <header class="preview-header">
+      <div class="preview-breadcrumb">
+        <span>Workspace</span>
+        <span class="preview-breadcrumb__separator">/</span>
+        <strong>{{ pageTitle() }}</strong>
+      </div>
+
+      <div class="preview-header__actions" aria-hidden="true">
+        <span class="preview-header__search">
+          <svg lucideSearch></svg>
+          Search...
+        </span>
+
+        <span class="preview-header__icon">
+          <svg lucideBell></svg>
+        </span>
+
+        <span class="preview-header__avatar">JD</span>
+      </div>
+    </header>
+
+    <div class="dashboard-preview__viewport">
+      @switch (activePage()) {
+        @case ('overview') {
+          <div class="dashboard-content preview-page">
+            <div class="dashboard-heading">
+              <div>
+                <div class="dashboard-heading__eyebrow">PERFORMANCE OVERVIEW</div>
+
+                <h3>Dashboard</h3>
+
+                <p>Here's what's happening with your store.</p>
+              </div>
+
+              <div class="dashboard-heading__date" aria-hidden="true">
+                <svg lucideCalendarDays></svg>
+                Last 30 days
+                <svg lucideChevronDown></svg>
+              </div>
+            </div>
+
+            <div class="dashboard-stats">
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>Total revenue</span>
+                  <svg lucideArrowUpRight aria-hidden="true"></svg>
+                </div>
+
+                <strong>$128,430</strong>
+
+                <div class="stat-card__bottom">
+                  <span class="stat-card__change stat-card__change--positive">
+                    <svg lucideArrowUpRight aria-hidden="true"></svg>
+                    12.8%
+                  </span>
+                  <span>vs. last month</span>
+                </div>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>Total orders</span>
+                  <svg lucideShoppingBag aria-hidden="true"></svg>
+                </div>
+
+                <strong>2,486</strong>
+
+                <div class="stat-card__bottom">
+                  <span class="stat-card__change stat-card__change--positive">
+                    <svg lucideArrowUpRight aria-hidden="true"></svg>
+                    8.2%
+                  </span>
+                  <span>vs. last month</span>
+                </div>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>Avg. order value</span>
+                  <svg lucideChartNoAxesCombined aria-hidden="true"></svg>
+                </div>
+
+                <strong>$51.66</strong>
+
+                <div class="stat-card__bottom">
+                  <span class="stat-card__change stat-card__change--negative">
+                    <svg lucideArrowDownRight aria-hidden="true"></svg>
+                    2.4%
+                  </span>
+                  <span>vs. last month</span>
+                </div>
+              </article>
+            </div>
+
+            <section class="revenue-panel">
+              <div class="revenue-panel__header">
+                <div>
+                  <h4>Revenue overview</h4>
+                  <p>Sales performance over time</p>
+                </div>
+
+                <div class="revenue-panel__legend">
+                  <span></span>
+                  Revenue
+                </div>
+              </div>
+
+              <div class="revenue-chart" aria-hidden="true">
+                <div class="revenue-chart__labels">
+                  <span>$150k</span>
+                  <span>$100k</span>
+                  <span>$50k</span>
+                  <span>$0</span>
+                </div>
+
+                <div class="revenue-chart__plot">
+                  <div class="revenue-chart__grid">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+
+                  <div class="revenue-chart__bars">
+                    @for (bar of bars; track bar.label) {
+                      <div class="revenue-chart__column">
+                        <div
+                          class="revenue-chart__bar"
+                          [class.revenue-chart__bar--active]="$last"
+                          [style.height.%]="bar.height"
+                        ></div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <div class="revenue-chart__axis" aria-hidden="true">
+                <span>01 Nov</span>
+                <span>08 Nov</span>
+                <span>15 Nov</span>
+                <span>22 Nov</span>
+                <span>30 Nov</span>
+              </div>
+            </section>
+
+            <section class="recent-orders">
+              <div class="recent-orders__header">
+                <div>
+                  <h4>Recent orders</h4>
+                  <p>Latest activity in your workspace</p>
+                </div>
+
+                <button type="button" class="recent-orders__view" (click)="setPage('orders')">
+                  View all
+                  <svg lucideArrowUpRight aria-hidden="true"></svg>
+                </button>
+              </div>
+
+              <div class="recent-orders__table">
+                <div class="order-row order-row--head">
+                  <span>ORDER</span>
+                  <span>CUSTOMER</span>
+                  <span>AMOUNT</span>
+                  <span>STATUS</span>
+                </div>
+
+                @for (order of orders.slice(0, 3); track order.id) {
+                  <div class="order-row">
+                    <div class="order-row__order">
+                      <strong>{{ order.id }}</strong>
+                      <span>{{ order.date }}</span>
+                    </div>
+
+                    <div class="order-row__customer">
+                      <span class="order-row__avatar">
+                        {{ order.initials }}
+                      </span>
+
+                      <div>
+                        <strong>{{ order.customer }}</strong>
+                        <span>{{ order.product }}</span>
+                      </div>
+                    </div>
+
+                    <strong class="order-row__amount">
+                      {{ order.amount }}
+                    </strong>
+
+                    <div>
+                      <span
+                        class="order-status"
+                        [class.order-status--completed]="order.status === 'Completed'"
+                        [class.order-status--pending]="order.status === 'Pending'"
+                        [class.order-status--cancelled]="order.status === 'Cancelled'"
+                      >
+                        @switch (order.status) {
+                          @case ('Completed') {
+                            <svg lucideCheck aria-hidden="true"></svg>
+                          }
+                          @case ('Pending') {
+                            <svg lucideClock3 aria-hidden="true"></svg>
+                          }
+                          @case ('Cancelled') {
+                            <svg lucideCircleX aria-hidden="true"></svg>
+                          }
+                        }
+                        {{ order.status }}
+                      </span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </section>
           </div>
         }
-      </div>
+
+        @case ('orders') {
+          <div class="dashboard-content preview-page">
+            <div class="dashboard-heading">
+              <div>
+                <div class="dashboard-heading__eyebrow">ORDER MANAGEMENT</div>
+                <h3>Orders</h3>
+                <p>Keep track of your latest transactions.</p>
+              </div>
+            </div>
+
+            <div class="dashboard-stats">
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>All orders</span>
+                  <svg lucideShoppingBag aria-hidden="true"></svg>
+                </div>
+                <strong>2,486</strong>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>Completed</span>
+                  <svg lucidePackageCheck aria-hidden="true"></svg>
+                </div>
+                <strong>2,184</strong>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>Pending</span>
+                  <svg lucideClock3 aria-hidden="true"></svg>
+                </div>
+                <strong>302</strong>
+              </article>
+            </div>
+
+            <section class="preview-table-panel">
+              <div class="preview-table-panel__header">
+                <div>
+                  <h4>All orders</h4>
+                  <p>Recent transactions in your store</p>
+                </div>
+
+                <span class="preview-count">{{ orders.length }} shown</span>
+              </div>
+
+              <div class="recent-orders__table">
+                <div class="order-row order-row--head">
+                  <span>ORDER</span>
+                  <span>CUSTOMER</span>
+                  <span>AMOUNT</span>
+                  <span>STATUS</span>
+                </div>
+
+                @for (order of orders; track order.id) {
+                  <div class="order-row">
+                    <div class="order-row__order">
+                      <strong>{{ order.id }}</strong>
+                      <span>{{ order.date }}</span>
+                    </div>
+
+                    <div class="order-row__customer">
+                      <span class="order-row__avatar">{{ order.initials }}</span>
+                      <div>
+                        <strong>{{ order.customer }}</strong>
+                        <span>{{ order.product }}</span>
+                      </div>
+                    </div>
+
+                    <strong class="order-row__amount">{{ order.amount }}</strong>
+
+                    <div>
+                      <span
+                        class="order-status"
+                        [class.order-status--completed]="order.status === 'Completed'"
+                        [class.order-status--pending]="order.status === 'Pending'"
+                        [class.order-status--cancelled]="order.status === 'Cancelled'"
+                      >
+                        @switch (order.status) {
+                          @case ('Completed') {
+                            <svg lucideCheck aria-hidden="true"></svg>
+                          }
+                          @case ('Pending') {
+                            <svg lucideClock3 aria-hidden="true"></svg>
+                          }
+                          @case ('Cancelled') {
+                            <svg lucideCircleX aria-hidden="true"></svg>
+                          }
+                        }
+                        {{ order.status }}
+                      </span>
+                    </div>
+                  </div>
+                }
+              </div>
+            </section>
+          </div>
+        }
+
+        @case ('products') {
+          <div class="dashboard-content preview-page">
+            <div class="dashboard-heading">
+              <div>
+                <div class="dashboard-heading__eyebrow">PRODUCT CATALOG</div>
+                <h3>Products</h3>
+                <p>Products and inventory at a glance.</p>
+              </div>
+            </div>
+
+            <div class="dashboard-stats">
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>Total products</span>
+                  <svg lucideBoxes aria-hidden="true"></svg>
+                </div>
+                <strong>248</strong>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>In stock</span>
+                  <svg lucidePackageCheck aria-hidden="true"></svg>
+                </div>
+                <strong>236</strong>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>Low stock</span>
+                  <svg lucideAlertTriangle aria-hidden="true"></svg>
+                </div>
+                <strong>12</strong>
+              </article>
+            </div>
+
+            <section class="preview-table-panel">
+              <div class="preview-table-panel__header">
+                <div>
+                  <h4>Product catalog</h4>
+                  <p>Inventory overview</p>
+                </div>
+
+                <span class="preview-count">{{ products.length }} shown</span>
+              </div>
+
+              <div class="preview-data-table">
+                <div class="product-row product-row--head">
+                  <span>PRODUCT</span>
+                  <span>CATEGORY</span>
+                  <span>PRICE</span>
+                  <span>STOCK</span>
+                </div>
+
+                @for (product of products; track product.sku) {
+                  <div class="product-row">
+                    <div class="product-row__name">
+                      <span class="product-row__icon">
+                        <svg lucidePackage aria-hidden="true"></svg>
+                      </span>
+
+                      <div>
+                        <strong>{{ product.name }}</strong>
+                        <small>{{ product.sku }}</small>
+                      </div>
+                    </div>
+
+                    <span>{{ product.category }}</span>
+                    <strong>{{ product.price }}</strong>
+
+                    <span class="stock-badge" [class.stock-badge--low]="product.stock < 10">
+                      {{ product.stock }} units
+                    </span>
+                  </div>
+                }
+              </div>
+            </section>
+          </div>
+        }
+
+        @case ('customers') {
+          <div class="dashboard-content preview-page">
+            <div class="dashboard-heading">
+              <div>
+                <div class="dashboard-heading__eyebrow">CUSTOMER DIRECTORY</div>
+                <h3>Customers</h3>
+                <p>Understand your customer base.</p>
+              </div>
+            </div>
+
+            <div class="dashboard-stats">
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>Total customers</span>
+                  <svg lucideUsers aria-hidden="true"></svg>
+                </div>
+                <strong>1,284</strong>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>New customers</span>
+                  <svg lucideTrendingUp aria-hidden="true"></svg>
+                </div>
+                <strong>142</strong>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>Repeat customers</span>
+                  <svg lucideShoppingBag aria-hidden="true"></svg>
+                </div>
+                <strong>38.4%</strong>
+              </article>
+            </div>
+
+            <section class="preview-table-panel">
+              <div class="preview-table-panel__header">
+                <div>
+                  <h4>Customer directory</h4>
+                  <p>Recent customer activity</p>
+                </div>
+
+                <span class="preview-count">{{ customers.length }} shown</span>
+              </div>
+
+              <div class="preview-data-table">
+                <div class="customer-row customer-row--head">
+                  <span>CUSTOMER</span>
+                  <span>ORDERS</span>
+                  <span>TOTAL SPENT</span>
+                </div>
+
+                @for (customer of customers; track customer.email) {
+                  <div class="customer-row">
+                    <div class="customer-row__identity">
+                      <span class="order-row__avatar">{{ customer.initials }}</span>
+
+                      <div>
+                        <strong>{{ customer.name }}</strong>
+                        <small>{{ customer.email }}</small>
+                      </div>
+                    </div>
+
+                    <span>{{ customer.orders }}</span>
+                    <strong>{{ customer.spent }}</strong>
+                  </div>
+                }
+              </div>
+            </section>
+          </div>
+        }
+
+        @case ('analytics') {
+          <div class="dashboard-content preview-page">
+            <div class="dashboard-heading">
+              <div>
+                <div class="dashboard-heading__eyebrow">BUSINESS INTELLIGENCE</div>
+                <h3>Analytics</h3>
+                <p>Explore performance trends and business metrics.</p>
+              </div>
+
+              <div class="dashboard-heading__date" aria-hidden="true">
+                <svg lucideCalendarDays></svg>
+                Last 30 days
+                <svg lucideChevronDown></svg>
+              </div>
+            </div>
+
+            <div class="dashboard-stats">
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>Revenue</span>
+                  <svg lucideTrendingUp aria-hidden="true"></svg>
+                </div>
+                <strong>$128,430</strong>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>Orders</span>
+                  <svg lucideShoppingBag aria-hidden="true"></svg>
+                </div>
+                <strong>2,486</strong>
+              </article>
+
+              <article class="stat-card">
+                <div class="stat-card__top">
+                  <span>Average order</span>
+                  <svg lucideChartNoAxesCombined aria-hidden="true"></svg>
+                </div>
+                <strong>$51.66</strong>
+              </article>
+            </div>
+
+            <section class="revenue-panel">
+              <div class="revenue-panel__header">
+                <div>
+                  <h4>Sales trend</h4>
+                  <p>Illustrative revenue performance</p>
+                </div>
+
+                <div class="revenue-panel__legend">
+                  <span></span>
+                  Revenue
+                </div>
+              </div>
+
+              <div class="revenue-chart" aria-hidden="true">
+                <div class="revenue-chart__labels">
+                  <span>$150k</span>
+                  <span>$100k</span>
+                  <span>$50k</span>
+                  <span>$0</span>
+                </div>
+
+                <div class="revenue-chart__plot">
+                  <div class="revenue-chart__grid">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                  </div>
+
+                  <div class="revenue-chart__bars">
+                    @for (bar of bars; track bar.label) {
+                      <div class="revenue-chart__column">
+                        <div
+                          class="revenue-chart__bar"
+                          [class.revenue-chart__bar--active]="$last"
+                          [style.height.%]="bar.height"
+                        ></div>
+                      </div>
+                    }
+                  </div>
+                </div>
+              </div>
+
+              <div class="revenue-chart__axis" aria-hidden="true">
+                <span>01 Nov</span>
+                <span>08 Nov</span>
+                <span>15 Nov</span>
+                <span>22 Nov</span>
+                <span>30 Nov</span>
+              </div>
+            </section>
+
+            <div class="analytics-insights">
+              <article class="analytics-insights__card">
+                <span>Top category</span>
+                <strong>Electronics</strong>
+                <small>Based on sample orders</small>
+              </article>
+
+              <article class="analytics-insights__card">
+                <span>Revenue growth</span>
+                <strong class="analytics-insights__positive">+12.8%</strong>
+                <small>Compared with previous period</small>
+              </article>
+            </div>
+          </div>
+        }
+      }
+
+      <div class="preview-demo-note">Interactive UI preview · Illustrative data</div>
     </div>
   </div>
 </div>

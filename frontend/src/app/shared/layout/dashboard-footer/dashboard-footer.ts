@@ -1,9 +1,14 @@
 import { Component } from '@angular/core';
+import { RouterLink } from '@angular/router';
+
+import { LucideArrowUpRight, LucideShieldCheck } from '@lucide/angular';
 
 @Component({
-  imports: [],
   selector: 'app-dashboard-footer',
-  styleUrl: './dashboard-footer.scss',
+  imports: [RouterLink, LucideArrowUpRight, LucideShieldCheck],
   templateUrl: './dashboard-footer.html',
+  styleUrl: './dashboard-footer.scss',
 })
-export class DashboardFooter {}
+export class DashboardFooter {
+  readonly year = new Date().getFullYear();
+}

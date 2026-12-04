@@ -1,0 +1,389 @@
+:host {
+  display: block;
+  position: sticky;
+  top: 0;
+  z-index: 40;
+}
+
+.dashboard-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 68px;
+  padding: 0 clamp(20px, 2.5vw, 40px);
+  border-bottom: 1px solid #e6ebf2;
+  background: rgba(255, 255, 255, 0.97);
+  color: #17243d;
+  font-family: var(--font-primary, Inter, sans-serif);
+
+  &__left,
+  &__right {
+    display: flex;
+    align-items: center;
+    min-width: 0;
+  }
+
+  &__left {
+    gap: 14px;
+  }
+
+  &__right {
+    gap: 12px;
+  }
+
+  &__menu {
+    display: none !important;
+  }
+
+  &__breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    color: #9aa6b5;
+    font-size: 13px;
+
+    > svg {
+      width: 14px;
+      height: 14px;
+    }
+
+    a {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: #77869b;
+      text-decoration: none;
+      transition: color 160ms ease;
+
+      svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      &:hover {
+        color: #386cf4;
+      }
+    }
+  }
+
+  &__current {
+    overflow: hidden;
+    color: #17243d;
+    font-weight: 650;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  &__environment {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin-right: 12px;
+    padding: 7px 11px;
+    border: 1px solid #e1e9f4;
+    border-radius: 6px;
+    background: #f8fafc;
+    color: #60718b;
+    font-size: 11px;
+    white-space: nowrap;
+  }
+
+  &__environment-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #21aa7c;
+  }
+
+  &__action-wrapper {
+    position: relative;
+  }
+
+  &__divider {
+    width: 1px;
+    height: 26px;
+    margin-inline: 5px;
+    background: #e6ebf2;
+  }
+
+  &__profile {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  &__avatar {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 35px;
+    flex: none;
+    border: 1px solid #d5e0fa;
+    border-radius: 9px;
+    background: #eaf0ff;
+    color: #386cf4;
+    font-size: 11px;
+    font-weight: 750;
+  }
+
+  &__profile-text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+
+    strong {
+      color: #1c2a42;
+      font-size: 12px;
+      line-height: 1;
+    }
+
+    small {
+      color: #8997aa;
+      font-size: 10px;
+    }
+  }
+}
+
+.icon-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 7px;
+  background: transparent;
+  color: #718198;
+  cursor: pointer;
+
+  transition:
+    background 160ms ease,
+    color 160ms ease;
+
+  svg {
+    display: block;
+    width: 18px;
+    height: 18px;
+    stroke-width: 1.8;
+  }
+
+  &:hover {
+    color: #386cf4;
+    background: #f0f4fc;
+  }
+
+  &:focus-visible {
+    outline: 2px solid #386cf4;
+    outline-offset: 2px;
+  }
+}
+
+.header-popover {
+  position: absolute;
+  top: calc(100% + 15px);
+  right: 0;
+  z-index: 60;
+  width: 310px;
+  padding: 14px;
+  border: 1px solid #e1e7f0;
+  border-radius: 10px;
+  background: #fff;
+  box-shadow: 0 16px 45px rgba(20, 33, 59, 0.13);
+  animation: header-popover-in 180ms ease-out both;
+
+  &__heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+
+    strong {
+      color: #17243d;
+      font-size: 13px;
+    }
+  }
+
+  &__close {
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    border: 0;
+    border-radius: 5px;
+    background: transparent;
+    color: #8190a4;
+    cursor: pointer;
+
+    &:hover {
+      background: #f0f4fc;
+    }
+
+    svg {
+      width: 15px;
+      height: 15px;
+    }
+  }
+
+  &__message {
+    margin: 0;
+    padding: 12px 4px 8px;
+    color: #7a8a9e;
+    font-size: 12px;
+    line-height: 1.6;
+  }
+}
+
+.header-search {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 0 11px;
+  border: 1px solid #dce5f0;
+  border-radius: 7px;
+  background: #fff;
+
+  &:focus-within {
+    border-color: #386cf4;
+    box-shadow: 0 0 0 3px #e6edff;
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    color: #8998ad;
+  }
+
+  input {
+    width: 100%;
+    min-height: 39px;
+    border: 0;
+    outline: 0;
+    background: transparent;
+    color: #17243d;
+    font: inherit;
+    font-size: 12px;
+  }
+
+  &__results {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    max-height: 250px;
+    margin-top: 10px;
+    overflow-y: auto;
+
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 11px;
+      border-radius: 6px;
+      color: #263752;
+      font-size: 12px;
+      text-decoration: none;
+
+      svg {
+        width: 14px;
+        height: 14px;
+        color: #8d9cb0;
+      }
+
+      &:hover {
+        color: #386cf4;
+        background: #f3f6fc;
+      }
+    }
+
+    p {
+      margin: 0;
+      padding: 12px;
+      color: #8190a4;
+      font-size: 12px;
+    }
+  }
+}
+
+@keyframes header-popover-in {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 1100px) {
+  .dashboard-header__environment {
+    display: none;
+  }
+}
+
+@media (max-width: 900px) {
+  .dashboard-header {
+    min-height: 62px;
+    padding-inline: 20px;
+
+    &__menu {
+      display: grid !important;
+    }
+  }
+}
+
+@media (max-width: 540px) {
+  .dashboard-header {
+    padding-inline: 14px;
+    gap: 8px;
+
+    &__left {
+      gap: 5px;
+    }
+
+    &__right {
+      gap: 3px;
+    }
+
+    &__breadcrumb {
+      gap: 6px;
+      font-size: 12px;
+
+      a span {
+        display: none;
+      }
+    }
+
+    &__divider,
+    &__profile-text {
+      display: none;
+    }
+
+    &__avatar {
+      width: 31px;
+      height: 31px;
+    }
+  }
+
+  .header-popover {
+    position: fixed;
+    top: 65px;
+    right: 12px;
+    width: min(310px, calc(100vw - 24px));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .header-popover {
+    animation: none;
+  }
+
+  .icon-button,
+  .dashboard-header__breadcrumb a {
+    transition: none;
+  }
+}

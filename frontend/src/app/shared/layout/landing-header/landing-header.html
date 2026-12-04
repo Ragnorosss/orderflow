@@ -1,35 +1,71 @@
-
 <header class="header">
   <div class="header__container">
+    <!-- Brand -->
     <a class="header__brand" routerLink="/" aria-label="OrderFlow home">
-      <span class="header__logo" aria-hidden="true">O</span>
-      <span>OrderFlow</span>
+      <span class="header__logo" aria-hidden="true"> O </span>
+
+      <span class="header__brand-name"> OrderFlow </span>
     </a>
 
+    <!-- Desktop navigation -->
     <nav class="header__nav" aria-label="Main navigation">
-      <a routerLink="/" fragment="features">
-        Features
-      </a>
+      <a routerLink="/" fragment="product"> Product </a>
 
-      <a routerLink="/" fragment="how-it-works">
-        How it works
-      </a>
+      <a routerLink="/" fragment="features"> Features </a>
+
+      <a routerLink="/" fragment="how-it-works"> How it works </a>
     </nav>
 
+    <!-- Desktop actions -->
     <div class="header__actions">
-      <a
-        class="header__button header__button--secondary"
-        routerLink="/demo"
-      >
-        Explore demo
-      </a>
+      <a class="header__button header__button--secondary" routerLink="/login"> My account </a>
 
-      <a
-        class="header__button header__button--primary"
-        routerLink="/login"
-      >
-        My account
+      <a class="header__button header__button--primary" routerLink="/demo">
+        Explore demo
+
+        <svg lucideArrowUpRight aria-hidden="true"></svg>
       </a>
     </div>
+
+    <!-- Tablet / Mobile navigation -->
+    <details class="header__mobile-menu" #mobileMenu>
+      <summary class="header__menu-toggle" aria-label="Toggle navigation menu">
+        <svg lucideMenu class="header__menu-icon" aria-hidden="true"></svg>
+
+        <svg lucideX class="header__close-icon" aria-hidden="true"></svg>
+      </summary>
+
+      <nav class="header__mobile-panel" aria-label="Mobile navigation">
+        <span class="header__mobile-label"> NAVIGATION </span>
+
+        <a routerLink="/" fragment="product" (click)="mobileMenu.open = false">
+          Product
+          <svg lucideArrowUpRight aria-hidden="true"></svg>
+        </a>
+
+        <a routerLink="/" fragment="features" (click)="mobileMenu.open = false">
+          Features
+          <svg lucideArrowUpRight aria-hidden="true"></svg>
+        </a>
+
+        <a routerLink="/" fragment="how-it-works" (click)="mobileMenu.open = false">
+          How it works
+          <svg lucideArrowUpRight aria-hidden="true"></svg>
+        </a>
+
+        <div class="header__mobile-divider"></div>
+
+        <a routerLink="/login" class="header__mobile-account" (click)="mobileMenu.open = false">
+          <svg lucideUserRound aria-hidden="true"></svg>
+          My account
+        </a>
+
+        <a routerLink="/demo" class="header__mobile-demo" (click)="mobileMenu.open = false">
+          Explore demo
+
+          <svg lucideArrowUpRight aria-hidden="true"></svg>
+        </a>
+      </nav>
+    </details>
   </div>
 </header>

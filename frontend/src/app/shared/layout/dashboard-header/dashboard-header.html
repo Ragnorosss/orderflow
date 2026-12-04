@@ -1,9 +1,122 @@
+<header class="dashboard-header">
+  <div class="dashboard-header__left">
+    <button
+      type="button"
+      class="dashboard-header__menu icon-button"
+      aria-label="Open workspace navigation"
+      (click)="menuToggle.emit()"
+    >
+      <svg lucideMenu aria-hidden="true"></svg>
+    </button>
 
-<header class="topbar">
-  <span>OrderFlow / Workspace</span>
+    <div class="dashboard-header__breadcrumb" aria-label="Breadcrumb">
+      <a routerLink="/demo/dashboard" aria-label="Workspace overview">
+        <svg lucideLayoutDashboard aria-hidden="true"></svg>
+        <span>Workspace</span>
+      </a>
 
-  <div class="topbar__profile">
-    <span class="topbar__avatar">AD</span>
-    <span>Admin</span>
+      <svg lucideChevronRight aria-hidden="true"></svg>
+
+      <span class="dashboard-header__current">
+        {{ currentPage() }}
+      </span>
+    </div>
+  </div>
+
+  <div class="dashboard-header__right">
+    <span class="dashboard-header__environment">
+      <span class="dashboard-header__environment-dot"></span>
+      Demo workspace
+    </span>
+
+    <div class="dashboard-header__action-wrapper">
+      <button
+        type="button"
+        class="icon-button"
+        aria-label="Search workspace pages"
+        [attr.aria-expanded]="searchOpen()"
+        (click)="toggleSearch()"
+      >
+        <svg lucideSearch aria-hidden="true"></svg>
+      </button>
+
+      @if (searchOpen()) {
+        <div class="header-popover header-popover--search">
+          <div class="header-popover__heading">
+            <strong>Find a page</strong>
+            <button
+              type="button"
+              class="header-popover__close"
+              aria-label="Close search"
+              (click)="closePanels()"
+            >
+              <svg lucideX aria-hidden="true"></svg>
+            </button>
+          </div>
+
+          <label class="header-search">
+            <svg lucideSearch aria-hidden="true"></svg>
+            <input
+              type="search"
+              placeholder="Search pages..."
+              aria-label="Search workspace pages"
+              [value]="searchQuery()"
+              (input)="updateSearch($any($event.target).value)"
+            />
+          </label>
+
+          <div class="header-search__results">
+            @for (page of filteredPages(); track page.path) {
+              <a [routerLink]="page.path" (click)="closePanels()">
+                <span>{{ page.label }}</span>
+                <svg lucideArrowUpRight aria-hidden="true"></svg>
+              </a>
+            } @empty {
+              <p>No matching pages</p>
+            }
+          </div>
+        </div>
+      }
+    </div>
+
+    <div class="dashboard-header__action-wrapper">
+      <button
+        type="button"
+        class="icon-button"
+        aria-label="Notifications"
+        [attr.aria-expanded]="notificationOpen()"
+        (click)="toggleNotifications()"
+      >
+        <svg lucideBell aria-hidden="true"></svg>
+      </button>
+
+      @if (notificationOpen()) {
+        <div class="header-popover header-popover--notifications">
+          <div class="header-popover__heading">
+            <strong>Notifications</strong>
+            <button
+              type="button"
+              class="header-popover__close"
+              aria-label="Close notifications"
+              (click)="closePanels()"
+            >
+              <svg lucideX aria-hidden="true"></svg>
+            </button>
+          </div>
+
+          <p class="header-popover__message">No notifications in this demo workspace.</p>
+        </div>
+      }
+    </div>
+
+    <span class="dashboard-header__divider"></span>
+
+    <div class="dashboard-header__profile">
+      <span class="dashboard-header__avatar">AD</span>
+      <span class="dashboard-header__profile-text">
+        <strong>Admin</strong>
+        <small>Demo account</small>
+      </span>
+    </div>
   </div>
 </header>

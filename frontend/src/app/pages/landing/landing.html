@@ -1,144 +1,336 @@
-<div>
-    <section class="hero">
-        <div class="hero__container">
+<main class="landing">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="hero__ambient" aria-hidden="true"></div>
 
-            <!-- Left column -->
-            <div class="hero__content">
-
-                <span class="hero__eyebrow">
-                    ORDER MANAGEMENT, SIMPLIFIED
-                </span>
-
-                <h1>
-                    A smarter way to
-                    <span>manage every order.</span>
-                </h1>
-
-                <p>
-                    Centralize orders, customers, inventory
-                    and analytics in one clear workspace
-                    built for growing businesses.
-                </p>
-
-                <div class="hero__actions">
-
-                    <a routerLink="/orders" class="hero__primary">
-                        Explore demo
-                    </a>
-
-                    <a href="#features" class="hero__secondary">
-                        See features
-                    </a>
-
-                </div>
-            </div>
-
-            <!-- Right column -->
-            <div class="hero__preview">
-                <app-dashboard-preview />
-            </div>
-
+    <div class="hero__container">
+      <div class="hero__content">
+        <div class="hero__label" data-reveal>
+          <span class="hero__label-dot"></span>
+          E-COMMERCE OPERATIONS PLATFORM
         </div>
-    </section>
 
-    <section id="features" class="features">
-        <div class="features__container">
+        <h1 id="hero-title" data-reveal>
+          Every order.
+          <br />
+          Every insight.
+          <br />
+          <span>One clear view.</span>
+        </h1>
 
-            <div class="features__heading">
-                <h2>
-                    Everything you need to stay in control
-                </h2>
+        <p class="hero__description" data-reveal>
+          Manage your business data, streamline daily operations and turn order activity into
+          meaningful insights.
+        </p>
 
-                <p>
-                    One platform for the operational workflows
-                    that matter.
-                </p>
-            </div>
+        <div class="hero__actions" data-reveal>
+          <a routerLink="/orders" class="button button--primary">
+            Explore the demo
+            <svg lucideArrowUpRight class="button__icon" aria-hidden="true"></svg>
+          </a>
 
-            <div class="features__grid">
-                @for (feature of features; track feature.id) {
-                <article class="feature-card">
-                    <div class="feature-card__icon" aria-hidden="true">
-                        {{ feature.icon }}
-                    </div>
-
-                    <h3>{{ feature.title }}</h3>
-
-                    <p>{{ feature.description }}</p>
-                </article>
-                }
-            </div>
-
+          <a href="#product" class="button button--outline">
+            Discover OrderFlow
+            <svg lucideArrowDown class="button__icon" aria-hidden="true"></svg>
+          </a>
         </div>
-    </section>
 
-    <section id="how-it-works" class="how-it-works">
-        <div class="how-it-works__container">
-
-            <div class="how-it-works__heading">
-                <span class="how-it-works__eyebrow">
-                    HOW IT WORKS
-                </span>
-
-                <h2>Three steps to better order management</h2>
-
-                <p>
-                    Simplify your workflow and focus on growing your business.
-                </p>
-            </div>
-
-            <div class="how-it-works__grid">
-
-                <article class="step-card">
-                    <span class="step-card__number">01</span>
-                    <h3>Connect channels</h3>
-                    <p>
-                        Bring orders and customer information
-                        into one centralized workspace.
-                    </p>
-                </article>
-
-                <article class="step-card">
-                    <span class="step-card__number">02</span>
-                    <h3>Process orders</h3>
-                    <p>
-                        Manage order statuses, monitor fulfillment
-                        and keep your operations organized.
-                    </p>
-                </article>
-
-                <article class="step-card">
-                    <span class="step-card__number">03</span>
-                    <h3>Grow with insights</h3>
-                    <p>
-                        Analyze revenue, customer activity
-                        and performance to make better decisions.
-                    </p>
-                </article>
-
-            </div>
+        <div class="hero__note" data-reveal>
+          <span class="hero__note-line"></span>
+          Built for clarity. Designed for everyday work.
         </div>
-    </section>
+      </div>
 
-    <section class="cta">
-        <div class="cta__container">
-            <div class="cta__content">
-                <span class="cta__eyebrow">EXPLORE ORDERFLOW</span>
+      <div class="hero__visual" data-reveal>
+        <div class="hero__visual-top">
+          <div class="window-controls" aria-hidden="true">
+            <span class="window-controls__close"></span>
+            <span class="window-controls__minimize"></span>
+            <span class="window-controls__maximize"></span>
+          </div>
 
-                <h2>Bring clarity to every order.</h2>
+          <span class="hero__visual-title"> OrderFlow / Workspace preview </span>
 
-                <p>
-                    Discover a simpler way to organize orders,
-                    track inventory and understand your business.
-                </p>
-
-                <a routerLink="/orders" class="cta__button">
-                    Explore live demo
-                    <span aria-hidden="true">→</span>
-                </a>
-            </div>
+          <span class="hero__visual-status">
+            <span></span>
+            Demo
+          </span>
         </div>
-    </section>
 
-</div>
+        <div class="hero__preview">
+          <app-dashboard-preview />
+        </div>
+      </div>
+    </div>
 
+    <div class="hero__bottom">
+      <div class="hero__bottom-inner">
+        <span>BUILT AROUND YOUR WORKFLOW</span>
+        <span>ORDERS / PRODUCTS / ANALYTICS</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="product" class="product-section">
+    <div class="section-container">
+      <div class="section-intro" data-reveal>
+        <div class="section-intro__label">
+          <span class="section-intro__index">01 / PRODUCT</span>
+          <span class="section-intro__line"></span>
+        </div>
+
+        <div class="section-intro__body">
+          <h2>
+            Less time organizing.
+            <br />
+            <span>More time understanding.</span>
+          </h2>
+
+          <p>
+            Keep the information that matters in one place, from incoming order data to everyday
+            business performance.
+          </p>
+        </div>
+      </div>
+
+      <div class="product-grid">
+        <article class="product-card product-card--import" data-reveal>
+          <div class="product-card__heading">
+            <span class="product-card__eyebrow"> 01 — DATA IMPORT </span>
+
+            <svg lucideArrowUpRight class="product-card__symbol" aria-hidden="true"></svg>
+          </div>
+
+          <div class="import-preview" aria-hidden="true">
+            <div class="import-preview__file">
+              <div class="import-preview__file-icon">
+                <svg lucideFileSpreadsheet></svg>
+              </div>
+
+              <div>
+                <strong>orders.csv</strong>
+                <span>Import preview</span>
+              </div>
+
+              <svg lucideCircleCheck class="import-preview__check"></svg>
+            </div>
+
+            <div class="import-preview__table">
+              <div class="import-preview__row import-preview__row--head">
+                <span>ORDER</span>
+                <span>AMOUNT</span>
+                <span>STATUS</span>
+              </div>
+
+              <div class="import-preview__row">
+                <span>#ORD-1024</span>
+                <span>$249.00</span>
+                <span class="import-preview__status">Valid</span>
+              </div>
+
+              <div class="import-preview__row">
+                <span>#ORD-1025</span>
+                <span>$86.50</span>
+                <span class="import-preview__status">Valid</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="product-card__copy">
+            <h3>From file to structured data.</h3>
+
+            <p>Preview CSV files, map columns and identify validation errors before importing.</p>
+          </div>
+        </article>
+
+        <article class="product-card product-card--analytics" data-reveal>
+          <div class="product-card__heading">
+            <span class="product-card__eyebrow"> 02 — BUSINESS ANALYTICS </span>
+
+            <svg lucideArrowUpRight class="product-card__symbol" aria-hidden="true"></svg>
+          </div>
+
+          <div class="analytics-preview" aria-hidden="true">
+            <div class="analytics-preview__heading">
+              <span>Sales performance</span>
+              <span>Illustrative</span>
+            </div>
+
+            <div class="analytics-preview__value">$42,580.00</div>
+
+            <div class="analytics-preview__chart">
+              <span style="--bar-height: 34%"></span>
+              <span style="--bar-height: 48%"></span>
+              <span style="--bar-height: 40%"></span>
+              <span style="--bar-height: 65%"></span>
+              <span style="--bar-height: 53%"></span>
+              <span style="--bar-height: 72%"></span>
+              <span style="--bar-height: 61%"></span>
+              <span style="--bar-height: 83%"></span>
+              <span style="--bar-height: 75%"></span>
+              <span style="--bar-height: 95%"></span>
+            </div>
+
+            <div class="analytics-preview__axis">
+              <span>JAN</span>
+              <span>JUN</span>
+              <span>OCT</span>
+            </div>
+          </div>
+
+          <div class="product-card__copy">
+            <div class="product-card__title-row">
+              <h3>See what drives performance.</h3>
+              <span class="product-card__planned">Planned</span>
+            </div>
+
+            <p>
+              Explore revenue, order activity and product trends through focused reporting tools.
+            </p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="features" class="features">
+    <div class="section-container">
+      <div class="features__heading" data-reveal>
+        <div>
+          <span class="section-kicker">WHY ORDERFLOW</span>
+          <h2>A workspace that stays out of your way.</h2>
+        </div>
+
+        <p>
+          Clear workflows, structured information and less friction between your data and decisions.
+        </p>
+      </div>
+
+      <div class="features__grid">
+        <article class="feature-item" data-reveal>
+          <span class="feature-item__number">01</span>
+
+          <div class="feature-item__icon" aria-hidden="true">
+            <svg lucideLayoutDashboard></svg>
+          </div>
+
+          <h3>Organized by design</h3>
+
+          <p>
+            A focused interface for navigating operational information without unnecessary
+            complexity.
+          </p>
+        </article>
+
+        <article class="feature-item" data-reveal>
+          <span class="feature-item__number">02</span>
+
+          <div class="feature-item__icon" aria-hidden="true">
+            <svg lucideShieldCheck></svg>
+          </div>
+
+          <h3>Reliable data workflows</h3>
+
+          <p>Structured validation and clear feedback help catch mistakes before they spread.</p>
+        </article>
+
+        <article class="feature-item" data-reveal>
+          <span class="feature-item__number">03</span>
+
+          <div class="feature-item__icon" aria-hidden="true">
+            <svg lucideTrendingUp></svg>
+          </div>
+
+          <h3>Insights, not noise</h3>
+
+          <p>
+            An analytics-first direction focused on useful business metrics and understandable
+            reports.
+          </p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="how-it-works" class="workflow">
+    <div class="section-container">
+      <div class="workflow__header" data-reveal>
+        <span class="section-kicker">THE WORKFLOW</span>
+
+        <h2>Three steps. One connected picture.</h2>
+
+        <p>
+          A straightforward path from raw order data to a clearer understanding of your business.
+        </p>
+      </div>
+
+      <div class="workflow__steps">
+        <article class="workflow-step" data-reveal>
+          <span class="workflow-step__number">01 / IMPORT</span>
+
+          <div class="workflow-step__indicator">
+            <svg lucideUpload aria-hidden="true"></svg>
+          </div>
+
+          <h3>Bring your data in.</h3>
+
+          <p>Upload CSV files, review their structure and resolve validation issues.</p>
+        </article>
+
+        <article class="workflow-step" data-reveal>
+          <span class="workflow-step__number">02 / MANAGE</span>
+
+          <div class="workflow-step__indicator">
+            <svg lucideClipboardList aria-hidden="true"></svg>
+          </div>
+
+          <h3>Keep operations moving.</h3>
+
+          <p>Organize orders, track statuses and maintain a consistent workflow.</p>
+        </article>
+
+        <article class="workflow-step" data-reveal>
+          <span class="workflow-step__number">03 / UNDERSTAND</span>
+
+          <div class="workflow-step__indicator">
+            <svg lucideChartColumn aria-hidden="true"></svg>
+          </div>
+
+          <h3>Find the bigger picture.</h3>
+
+          <p>Turn order activity into performance metrics and future AI-assisted insights.</p>
+        </article>
+      </div>
+
+      <p class="workflow__disclaimer">
+        Order management, persistent import and analytics features are being developed
+        incrementally.
+      </p>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="section-container">
+      <div class="cta__panel" data-reveal>
+        <div class="cta__decoration" aria-hidden="true"></div>
+
+        <div class="cta__content">
+          <span class="section-kicker">EXPLORE ORDERFLOW</span>
+
+          <h2>See the project in action.</h2>
+
+          <p>
+            Explore the current demo and follow the development of a more connected workspace for
+            e-commerce operations.
+          </p>
+
+          <a routerLink="/orders" class="button button--light">
+            Open the demo
+            <svg lucideArrowUpRight class="button__icon" aria-hidden="true"></svg>
+          </a>
+        </div>
+
+        <span class="cta__corner" aria-hidden="true"> OF / 2026 </span>
+      </div>
+    </div>
+  </section>
+</main>
